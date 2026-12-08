@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça cães que estão esperando por um novo lar.">
+    <title>Adote um Amigo</title>
+    <link rel="stylesheet" href="estilo.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Adote um Amigo</h1>
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="#caes">Conheça os cães</a></li>
+                <li><a href="#adocao">Quero adotar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="destaque">
+            <h2>Um amigo está esperando por você!</h2>
+            <p>Conheça alguns cães que estão procurando um lar cheio de carinho.</p>
+            <a href="#caes">Ver cães disponíveis</a>
+        </section>
+
+        <section id="caes">
+            <h2>Cães disponíveis para adoção</h2>
+
+            <div class="filtro">
+                <label for="filtro-raca">Filtrar por raça:</label>
+                <select id="filtro-raca">
+                    <option value="">Todas as raças</option>
+                </select>
+                <button type="button" id="botao-buscar">Buscar cães</button>
+            </div>
+
+            <p id="status" class="mensagem" role="status" aria-live="polite">Carregando cães...</p>
+
+            <div id="lista-caes" class="grade"></div>
+        </section>
+
+        <template id="modelo-cartao">
+            <article class="cartao">
+                <img class="cartao-foto" src="" alt="">
+                <h3 class="cartao-nome"></h3>
+                <p class="cartao-raca"></p>
+                <p class="cartao-idade"></p>
+                <p class="cartao-porte"></p>
+                <button class="botao-adotar" type="button">Quero adotar</button>
+            </article>
+        </template>
+
+        <section id="adocao">
+            <h2>Pedido de adoção</h2>
+            <p>Preencha os dados abaixo para demonstrar seu interesse.</p>
+
+            <form id="formulario">
+                <div>
+                    <label for="cao-escolhido">Cão escolhido</label>
+                    <input type="text" id="cao-escolhido" name="cao-escolhido" readonly required>
+                </div>
+
+                <div>
+                    <label for="nome-adotante">Seu nome</label>
+                    <input type="text" id="nome-adotante" name="nome" required>
+                </div>
+
+                <div>
+                    <label for="email-adotante">E-mail</label>
+                    <input type="email" id="email-adotante" name="email" required>
+                </div>
+
+                <div>
+                    <label for="telefone-adotante">Telefone (somente números, com DDD)</label>
+                    <input
+                        type="tel"
+                        id="telefone-adotante"
+                        name="telefone"
+                        pattern="[0-9]{10,11}"
+                        minlength="10"
+                        maxlength="11"
+                        placeholder="31999999999"
+                        title="Digite 10 ou 11 números, incluindo o DDD."
+                        required
+                    >
+                </div>
+
+                <fieldset>
+                    <legend>Tipo de moradia</legend>
+                    <label>
+                        <input type="radio" name="moradia" value="Casa" required>
+                        Casa
+                    </label>
+                    <label>
+                        <input type="radio" name="moradia" value="Apartamento" required>
+                        Apartamento
+                    </label>
+                </fieldset>
+
+                <div>
+                    <label for="motivo-adocao">Por que você quer adotar?</label>
+                    <textarea id="motivo-adocao" name="motivo" rows="4"></textarea>
+                </div>
+
+                <label class="linha">
+                    <input type="checkbox" name="compromisso" required>
+                    Comprometo-me a cuidar do cão com responsabilidade.
+                </label>
+
+                <button type="submit">Enviar pedido</button>
+            </form>
+
+            <p id="confirmacao" class="mensagem" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Adote um Amigo é um site fictício criado para fins educativos. As imagens são fornecidas pela Dog CEO API.</p>
+    </footer>
+</body>
+</html>
